@@ -1,5 +1,5 @@
-const CACHE_NAME = 'quiz-arena-v1';
-const FILES = ['./', './index.html', './styles.css', './questions.js', './app.js', './manifest.webmanifest', './assets/favicon.svg'];
+const CACHE_NAME = 'quiz-arena-v2';
+const FILES = ['./', './index.html', './styles.css', './questions.js', './questions-expansion.js', './app.js', './manifest.webmanifest', './assets/favicon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(FILES)));
   self.skipWaiting();

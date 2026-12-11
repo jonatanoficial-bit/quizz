@@ -26,7 +26,8 @@ Não é necessário Node.js, instalação, banco de dados ou variáveis de ambie
 - `index.html`: entrada do jogo.
 - `styles.css`: identidade visual responsiva, com foco em mobile.
 - `app.js`: lobby, jogadores, avatares, cronômetros, pontuação, ranking e fluxo da partida.
-- `questions.js`: banco de perguntas. Edite este arquivo para adicionar ou revisar perguntas.
+- `questions.js`: banco original de perguntas.
+- `questions-expansion.js`: banco complementar com 1.440 entradas adicionais. Edite este arquivo para revisar ou ampliar o conteúdo.
 - `manifest.webmanifest` e `sw.js`: suporte a instalação e cache offline em hospedagem HTTPS.
 - `assets/favicon.svg`: ícone do jogo.
 
@@ -36,7 +37,7 @@ O ranking, os nomes dos jogadores e as configurações ficam salvos no `localSto
 
 ## Banco de perguntas
 
-O banco inicial possui 108 perguntas distribuídas em 12 categorias e três níveis de dificuldade. Cada pergunta inclui quatro alternativas e uma explicação exibida após a resposta.
+O banco possui 1.548 entradas de perguntas em 12 categorias e três níveis de dificuldade: 108 perguntas originais e 1.440 entradas complementares. Cada entrada inclui quatro alternativas e uma explicação exibida após a resposta. O banco complementar usa 20 conteúdos-base por categoria, apresentados em diferentes formulações e distribuídos entre os três níveis; por isso, há variações de enunciado sobre alguns mesmos fatos. Revise e amplie `questions-expansion.js` antes de usar o jogo como material didático formal.
 
 ## Licença
 
