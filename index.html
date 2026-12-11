@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17152d">
+  <meta name="description" content="Quiz Arena - um jogo de perguntas e respostas para jogar com amigos no mesmo aparelho.">
+  <title>Quiz Arena — Conhecimento vale pontos</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Quiz Arena - inicio" id="brandHome">
+        <span class="brand-mark"><span>Q</span><i></i></span>
+        <span class="brand-copy"><strong>QUIZ<span>ARENA</span></strong><small>O SABER VIROU JOGO</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="local-pill"><span class="live-dot"></span> MODO LOCAL</span>
+        <button class="icon-button" id="soundToggle" aria-label="Ativar ou desativar sons" title="Som ligado/desligado">♪</button>
+        <button class="icon-button" id="settingsButton" aria-label="Abrir configurações" title="Configurações">⚙</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="screen active" id="lobbyScreen" aria-labelledby="lobbyTitle">
+        <div class="lobby-hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-star">✦</span> DESAFIE A SUA MENTE</div>
+            <h1 id="lobbyTitle">Conhecimento<br><span>vale pontos.</span></h1>
+            <p>Reúna a galera, escolha seus avatares e prove quem domina o jogo. Aqui, cada segundo conta!</p>
+            <div class="hero-tags">
+              <span><b>⚡</b> Respostas no tempo</span>
+              <span><b>🎮</b> Até 6 jogadores</span>
+              <span><b>🏆</b> Ranking local</span>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+              <div class="hero-orb orb-main"><span>Q</span></div>
+              <div class="float-chip chip-star">✦</div><div class="float-chip chip-bolt">⚡</div><div class="float-chip chip-crown">♛</div>
+              <div class="float-chip chip-plus">+</div>
+            </div>
+          </div>
+
+          <div class="lobby-side">
+            <section class="panel players-panel">
+              <div class="panel-heading">
+                <div><span class="section-kicker">ANTES DE COMEÇAR</span><h2>Quem vai jogar?</h2></div>
+                <span class="count-pill" id="playerCount">1 / 6</span>
+              </div>
+              <div class="players-list" id="playersList"></div>
+              <form class="add-player-form" id="addPlayerForm">
+                <label class="sr-only" for="newPlayerName">Nome do jogador</label>
+                <input id="newPlayerName" type="text" maxlength="16" placeholder="Nome do jogador..." autocomplete="off">
+                <button class="add-player-button" type="submit" id="addPlayerButton"><span>+</span> ADICIONAR</button>
+              </form>
+              <p class="micro-hint">Passe o aparelho para cada pessoa escolher seu personagem.</p>
+            </section>
+
+            <section class="panel quick-panel">
+              <div class="panel-heading compact-heading">
+                <div><span class="section-kicker">SUA PARTIDA</span><h2>Prepare o desafio</h2></div>
+                <button class="text-button" id="openSettings">EDITAR <span>↗</span></button>
+              </div>
+              <div class="quick-settings">
+                <div class="quick-setting"><span class="quick-icon difficulty-icon">✦</span><div><small>DIFICULDADE</small><strong id="difficultySummary">Intermediário</strong></div></div>
+                <div class="quick-setting"><span class="quick-icon time-icon">◷</span><div><small>TEMPO POR PERGUNTA</small><strong id="questionTimeSummary">20 segundos</strong></div></div>
+                <div class="quick-setting"><span class="quick-icon subject-icon">▦</span><div><small>MATÉRIAS ATIVAS</small><strong id="subjectSummary">12 matérias</strong></div></div>
+              </div>
+              <button class="start-button" id="startGameButton"><span>COMEÇAR PARTIDA</span><b>➜</b></button>
+              <div class="start-footnote"><span>✦</span> Acertou? Continue. Errou? A vez passa!</div>
+            </section>
+          </div>
+        </div>
+
+        <div class="lobby-bottom">
+          <section class="panel leaderboard-panel">
+            <div class="panel-heading">
+              <div><span class="section-kicker">OS MELHORES DA ARENA</span><h2>Ranking local <span class="trophy-inline">🏆</span></h2></div>
+              <span class="saved-label"><span class="saved-dot"></span> SALVO NESTE APARELHO</span>
+            </div>
+            <div id="lobbyLeaderboard" class="leaderboard-list"></div>
+          </section>
+          <section class="panel how-panel">
+            <div class="how-icon">?</div>
+            <div><span class="section-kicker">COMO JOGAR</span><h2>Uma regra. Muita emoção.</h2><p>Responda antes do cronômetro zerar. Resposta certa soma pontos e mantém sua vez. Errou ou acabou o tempo? O próximo jogador assume!</p></div>
+            <div class="how-steps"><span>01 <small>ESCOLHA</small></span><span>02 <small>RESPONDA</small></span><span>03 <small>VENÇA</small></span></div>
+          </section>
+        </div>
+        <footer class="app-footer"><span>QUIZ ARENA <i>•</i> VERSAO 1.0</span><span>FEITO PARA JOGAR JUNTO</span></footer>
+      </section>
+
+      <section class="screen" id="gameScreen" aria-label="Partida em andamento">
+        <div class="game-toolbar">
+          <button class="back-game-button" id="quitGameButton"><span>←</span> SAIR DA PARTIDA</button>
+          <div class="match-progress-wrap"><div class="progress-label"><span>PROGRESSO DA PARTIDA</span><strong id="progressText">01 / 10</strong></div><div class="progress-track"><div id="matchProgress" class="progress-fill"></div></div></div>
+          <div class="match-clock" id="matchClockWrap"><span>⏱</span><div><small>TEMPO TOTAL</small><strong id="matchClock">05:00</strong></div></div>
+        </div>
+        <div class="game-layout">
+          <section class="panel question-panel">
+            <div class="question-meta"><span class="category-chip" id="questionCategory">🧠 CONHECIMENTOS GERAIS</span><span class="difficulty-chip" id="questionDifficulty">INTERMEDIÁRIO</span><span class="question-number" id="questionNumber">PERGUNTA 01</span></div>
+            <div class="turn-strip" id="turnStrip"><div id="turnAvatar" class="turn-avatar"></div><div><small>VEZ DE QUEM?</small><strong id="turnPlayerName">Jogador 1</strong></div><span class="turn-label">SUA VEZ!</span></div>
+            <div class="question-timer-row">
+              <div class="timer-ring" id="timerRing"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="timer-track" cx="50" cy="50" r="43"></circle><circle class="timer-progress" id="timerProgress" cx="50" cy="50" r="43"></circle></svg><div class="timer-number"><strong id="questionTimer">20</strong><small>SEG</small></div></div>
+              <div class="timer-copy"><strong>O tempo está passando!</strong><span>Escolha sua resposta antes que o relógio zere.</span></div>
+              <div class="streak-pill" id="streakPill">🔥 <span>0</span> sequência</div>
+            </div>
+            <div class="question-card"><span class="question-overline">DESAFIO DA VEZ</span><h2 id="questionText">Carregando pergunta...</h2></div>
+            <div class="answers-grid" id="answersGrid"></div>
+            <div class="feedback-panel" id="feedbackPanel" hidden>
+              <div class="feedback-symbol" id="feedbackSymbol">✓</div><div class="feedback-copy"><strong id="feedbackTitle">Mandou bem!</strong><p id="feedbackText"></p></div><div class="feedback-points" id="feedbackPoints">+100</div>
+            </div>
+            <div class="question-footer"><span><b>💡</b> Dica: pense rápido, mas não chute!</span><span id="questionFootRight">+100 PONTOS POR ACERTO</span></div>
+          </section>
+          <aside class="panel scoreboard-panel">
+            <div class="scoreboard-heading"><div><span class="section-kicker">PLACAR AO VIVO</span><h2>Jogadores</h2></div><span class="live-tag"><i></i> LIVE</span></div>
+            <div class="scoreboard-list" id="gameScoreboard"></div>
+            <div class="scoreboard-tip"><span>⚡</span><p><strong>Jogue em equipe!</strong><br>Uma resposta errada muda o rumo da partida.</p></div>
+            <div class="scoreboard-bottom"><span>🏆</span><div><small>OBJETIVO</small><strong>Fique no topo!</strong></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="screen" id="resultsScreen" aria-label="Resultado da partida">
+        <div class="results-header"><div class="eyebrow"><span class="eyebrow-star">✦</span> FIM DE JOGO</div><h1 id="resultsTitle">A arena tem um campeao!</h1><p id="resultsSubtitle">Uma partida para ficar na memoria.</p></div>
+        <div class="podium-wrap" id="podiumWrap"></div>
+        <section class="panel results-table-panel"><div class="panel-heading"><div><span class="section-kicker">RESULTADO FINAL</span><h2>Placar da partida</h2></div><span class="saved-label"><span class="saved-dot"></span> RANKING ATUALIZADO</span></div><div id="resultsRows" class="results-rows"></div></section>
+        <div class="results-actions"><button class="start-button" id="playAgainButton"><span>JOGAR NOVAMENTE</span><b>↻</b></button><button class="secondary-button" id="homeButton">VOLTAR AO LOBBY <span>⌂</span></button></div>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-heading"><div><span class="section-kicker">PERSONALIZE A EXPERIÊNCIA</span><h2 id="settingsTitle">Configurações da arena</h2></div><button class="close-modal" id="closeSettings" aria-label="Fechar">×</button></div>
+      <div class="settings-scroll">
+        <div class="settings-section"><div class="settings-section-title"><span class="settings-icon purple-bg">✦</span><div><h3>Dificuldade</h3><p>Escolha o nível das perguntas.</p></div></div><div class="difficulty-options" id="difficultyOptions"><button data-difficulty="facil"><span>🌱</span><strong>Fácil</strong><small>Para aquecer</small></button><button data-difficulty="intermediario" class="selected"><span>⚡</span><strong>Intermediário</strong><small>Na medida certa</small></button><button data-difficulty="avancado"><span>🔥</span><strong>Avançado</strong><small>Para experts</small></button></div></div>
+        <div class="settings-section"><div class="settings-section-title"><span class="settings-icon orange-bg">◷</span><div><h3>Relógios da partida</h3><p>Configure os dois tipos de tempo.</p></div></div><div class="time-settings-grid"><label class="setting-field"><span>TEMPO POR PERGUNTA</span><select id="questionTimeSelect"><option value="10">10 segundos</option><option value="15">15 segundos</option><option value="20" selected>20 segundos</option><option value="30">30 segundos</option><option value="45">45 segundos</option><option value="60">60 segundos</option></select></label><label class="setting-field"><span>TEMPO TOTAL DA PARTIDA</span><select id="matchTimeSelect"><option value="0">Sem limite de tempo</option><option value="2">2 minutos</option><option value="5" selected>5 minutos</option><option value="10">10 minutos</option><option value="15">15 minutos</option><option value="20">20 minutos</option></select></label></div><div class="setting-note">Se o tempo total estiver sem limite, a partida termina pela quantidade de perguntas.</div><label class="setting-field question-count-field"><span>PERGUNTAS POR PARTIDA (USADO SEM TEMPO TOTAL)</span><select id="questionCountSelect"><option value="10" selected>10 perguntas</option><option value="15">15 perguntas</option><option value="20">20 perguntas</option><option value="30">30 perguntas</option><option value="50">50 perguntas</option></select></label></div>
+        <div class="settings-section"><div class="settings-section-title"><span class="settings-icon green-bg">▦</span><div><h3>Matérias e categorias</h3><p>Ative os assuntos que podem aparecer.</p></div></div><div class="subject-actions"><span id="selectedSubjectsCount">12 de 12 selecionadas</span><div><button id="selectAllSubjects">Selecionar todas</button><button id="clearSubjects">Limpar</button></div></div><div class="subject-grid" id="subjectGrid"></div></div>
+      </div>
+      <div class="modal-footer"><button class="secondary-button" id="cancelSettings">CANCELAR</button><button class="save-settings-button" id="saveSettings">SALVAR CONFIGURAÇÕES <span>✓</span></button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="avatarBackdrop" hidden>
+    <section class="avatar-modal" role="dialog" aria-modal="true" aria-labelledby="avatarTitle"><div class="modal-heading"><div><span class="section-kicker">ESCOLHA SEU PERSONAGEM</span><h2 id="avatarTitle">Seu avatar, suas regras.</h2></div><button class="close-modal" id="closeAvatar" aria-label="Fechar">×</button></div><div class="avatar-grid" id="avatarGrid"></div></section>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

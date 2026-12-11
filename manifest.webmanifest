@@ -1,0 +1,12 @@
+{
+  "name": "Quiz Arena",
+  "short_name": "Quiz Arena",
+  "description": "Um jogo de perguntas e respostas para jogar com amigos.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#17152d",
+  "theme_color": "#17152d",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
